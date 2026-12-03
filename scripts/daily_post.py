@@ -70,6 +70,12 @@ VARIANTS = [
      "Hands-on training every month in Aligarh — job assistance after course completion.", "JOB READY"),
     ("storefront-exterior.jpg", "Find Us in Aligarh",
      "Digital Marketing + AI training institute • ₹16,000 • Job assistance included", "WALK IN"),
+    ("storefront-exterior-2.jpg", "DigitalAlig, Aligarh — Since 2020",
+     "Digital Marketing + AI training institute • ₹16,000 • Job assistance included", "SINCE 2020"),
+    ("classroom-keywordresearch.jpg", "Keyword Research, Taught Live",
+     "Students working through real keyword research tools as part of our Digital Marketing + AI course.", "ALIGARH"),
+    ("classroom-seo-canva.jpg", "SEO + Design, Hands-On",
+     "Live sessions covering SEO and tools like Canva — part of our Digital Marketing + AI course.", "NEW BATCH"),
 ]
 
 # Social-post captions, written separately from the image overlay text so the
@@ -109,6 +115,12 @@ CAPTIONS = [
     "Watched a few more students build the start of a digital marketing career this month — that's really what the course is for. Hands-on Digital Marketing + AI training in Aligarh, ₹16,000, job assistance once you complete it, new batch every 10th. If you're serious about switching into this field, we'd rather you visit and ask questions than just read an ad.",
     # 14 storefront-exterior.jpg — institute entrance/signage
     "This is us — DigitalAlig's institute in Aligarh. If you've been comparing digital marketing courses online and want to actually walk in, meet the trainers, and ask questions before signing up, our doors are open. Digital Marketing + AI course, ₹16,000, job assistance included, new batch starts the 10th. digitalalig.com",
+    # 15 storefront-exterior-2.jpg — full storefront, signage and banners
+    "Here's a full look at our institute front in Aligarh — easy to spot, easy to walk into. If you've been meaning to ask questions in person before signing up for a digital marketing course, this is the place. Digital Marketing + AI, ₹16,000, job assistance included, new batch starts the 10th. digitalalig.com",
+    # 16 classroom-keywordresearch.jpg — keyword research session
+    "Today's session was keyword research — the tools, the free vs. paid options, and how to actually use them for a real campaign. That's the kind of practical skill we build the whole Digital Marketing + AI course around in Aligarh. ₹16,000, job assistance included, new batch starts the 10th.",
+    # 17 classroom-seo-canva.jpg — SEO and design tools session
+    "Part of our classroom covers SEO, part of it covers design tools like Canva — because a digital marketer today needs both. Students work through real examples, not just theory, as part of our Digital Marketing + AI course in Aligarh. ₹16,000, job assistance included, new batch starts the 10th.",
 ]
 
 
