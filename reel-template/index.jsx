@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {
-  registerRoot, Composition, AbsoluteFill, Sequence, Audio, staticFile,
+  registerRoot, Composition, AbsoluteFill, Sequence, Audio, Img, staticFile,
   useCurrentFrame, spring, interpolate, Easing, delayRender, continueRender,
 } from 'remotion';
 import {useAudioData, visualizeAudio} from '@remotion/media-utils';
@@ -365,40 +365,18 @@ const Captions = ({scene, f}) => {
   );
 };
 
-/* ---------- avatar ---------- */
-const Avatar = ({frame, open}) => {
-  const bob = Math.sin(frame / 9) * 5;
-  const tilt = Math.sin(frame / 23) * 2.2;
-  const blinkPhase = frame % 95;
-  const blink = blinkPhase < 4 ? 0.1 : 1;
-  const mo = 5 + open * 30;
-  const look = Math.sin(frame / 40) * 3;
+/* ---------- avatar (Amir AI-cartoon sprites: public/avatar/av_<mouth>_<eyes>.png) ---------- */
+/* mouth: closed|slight|aa|oo ; eyes: o(pen)|b(link). `amp` = smoothed voice loudness 0..1 */
+const Avatar = ({frame, amp}) => {
+  const bob = Math.sin(frame / 14) * 4;
+  const sway = Math.sin(frame / 31) * 6;
+  const blink = (frame % 100) < 4 && frame > 20 ? 'b' : 'o';
+  let mouth = amp < 0.18 ? 'closed' : amp < 0.5 ? 'slight' : 'aa';
+  if (mouth === 'aa' && Math.floor(frame / 7) % 5 === 3) mouth = 'oo';
   return (
-    <svg width="620" height="690" viewBox="0 0 520 580" style={{transform: `translateY(${bob}px) rotate(${tilt}deg)`, transformOrigin: '260px 560px', overflow: 'visible'}}>
-      <defs>
-        <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4C8DFF" /><stop offset="1" stopColor="#2A55C9" /></linearGradient>
-        <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#EDB98C" /><stop offset="1" stopColor="#DFA073" /></linearGradient>
-      </defs>
-      <path d="M20 600 C20 470 120 425 260 425 C400 425 500 470 500 600 Z" fill="url(#shirt)" />
-      <rect x="222" y="352" width="76" height="90" rx="30" fill="#CC9264" />
-      <path d="M205 428 L260 500 L315 428 L292 418 L260 458 L228 418 Z" fill="#fff" />
-      <path d="M232 430 L260 475 L288 430" fill="#CC9264" opacity=".0" />
-      <ellipse cx="160" cy="258" rx="22" ry="30" fill="#DFA073" /><ellipse cx="360" cy="258" rx="22" ry="30" fill="#DFA073" />
-      <ellipse cx="260" cy="248" rx="104" ry="124" fill="url(#skin)" />
-      <path d="M156 236 C146 112 232 86 262 86 C300 86 378 112 364 236 C352 186 322 156 262 154 C204 156 170 186 156 236 Z" fill="#17171F" />
-      <path d="M160 268 C165 352 216 388 260 388 C304 388 355 352 360 268 C340 312 306 326 260 326 C214 326 180 312 160 268 Z" fill="#2A2330" opacity=".92" />
-      <path d="M190 200 Q220 184 246 198" stroke="#17171F" strokeWidth="9" fill="none" strokeLinecap="round" />
-      <path d="M274 198 Q300 184 330 200" stroke="#17171F" strokeWidth="9" fill="none" strokeLinecap="round" />
-      <ellipse cx="222" cy="236" rx="19" ry={15 * blink} fill="#fff" /><ellipse cx="298" cy="236" rx="19" ry={15 * blink} fill="#fff" />
-      <circle cx={222 + look} cy="237" r={8 * blink + 0.1} fill="#241712" /><circle cx={298 + look} cy="237" r={8 * blink + 0.1} fill="#241712" />
-      <rect x="192" y="212" width="60" height="50" rx="16" fill="none" stroke="#FFB400" strokeWidth="6" />
-      <rect x="268" y="212" width="60" height="50" rx="16" fill="none" stroke="#FFB400" strokeWidth="6" />
-      <line x1="252" y1="232" x2="268" y2="232" stroke="#FFB400" strokeWidth="6" />
-      <path d="M262 250 Q246 290 262 298 Q276 300 284 294" stroke="#B9774C" strokeWidth="6" fill="none" strokeLinecap="round" />
-      <ellipse cx="260" cy={337} rx="34" ry={mo} fill="#4A1020" />
-      <rect x="228" y={337 - mo + 1} width="64" height={Math.min(10, mo)} rx="4" fill="#fff" />
-      <ellipse cx="260" cy={337 + mo * 0.55} rx="18" ry={Math.max(1, mo * 0.4)} fill="#C2475B" />
-    </svg>
+    <div style={{width: 780, height: 780, transform: `translate(${sway}px, ${bob}px)`}}>
+      <Img src={staticFile(`avatar/av_${mouth}_${blink}.png`)} style={{width: 780, height: 780}} />
+    </div>
   );
 };
 
@@ -448,19 +426,20 @@ const Video = () => {
   useFonts();
   const frame = useCurrentFrame();
   const audioData = useAudioData(staticFile('voice.mp3'));
-  let open = 0;
-  if (audioData) {
-    const v = visualizeAudio({fps: FPS, frame, audioData, numberOfSamples: 32, optimizeFor: 'speed'});
-    const amp = v.slice(0, 10).reduce((a, b) => a + b, 0) / 10;
-    open = clamp01(amp * 14);
-  }
+  const ampAt = (fr) => {
+    if (!audioData) return 0;
+    const v = visualizeAudio({fps: FPS, frame: Math.max(0, fr), audioData, numberOfSamples: 32, optimizeFor: 'speed'});
+    return v.slice(0, 10).reduce((a, b) => a + b, 0) / 10;
+  };
+  const raw = (ampAt(frame - 1) + 2 * ampAt(frame) + ampAt(frame + 1)) / 4;
+  const amp = clamp01(raw * 14);
   return (
     <AbsoluteFill style={{background: `radial-gradient(circle at 50% 15%, ${C.bg2}, ${C.bg1} 70%)`, fontFamily: FONT, color: C.text}}>
       <Bg frame={frame} />
       <Audio src={staticFile('voice.mp3')} />
       {info.scenes.map((s, i) => <Sequence key={i} from={s.start} durationInFrames={s.frames}><SceneWrap idx={i} /></Sequence>)}
-      <div style={{position: 'absolute', bottom: -30, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
-        <Avatar frame={frame} open={open} />
+      <div style={{position: 'absolute', bottom: -175, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
+        <Avatar frame={frame} amp={amp} />
       </div>
     </AbsoluteFill>
   );
