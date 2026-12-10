@@ -367,15 +367,20 @@ const Captions = ({scene, f}) => {
 
 /* ---------- avatar (Amir AI-cartoon sprites: public/avatar/av_<mouth>_<eyes>.png) ---------- */
 /* mouth: closed|slight|aa|oo ; eyes: o(pen)|b(link). `amp` = smoothed voice loudness 0..1 */
-const Avatar = ({frame, amp}) => {
+/* gesture: undefined|'gp' (pointing finger up)|'gt' (thumbs-up). Gesture sprites are 900x800 (extra 100px on the left for the raised arm): public/avatar/<gesture>_<mouth>_<eyes>.png */
+const Avatar = ({frame, amp, gesture, popAt}) => {
   const bob = Math.sin(frame / 14) * 4;
   const sway = Math.sin(frame / 31) * 6;
   const blink = (frame % 100) < 4 && frame > 20 ? 'b' : 'o';
   let mouth = amp < 0.18 ? 'closed' : amp < 0.5 ? 'slight' : 'aa';
   if (mouth === 'aa' && Math.floor(frame / 7) % 5 === 3) mouth = 'oo';
+  const d = frame - (popAt === undefined ? -999 : popAt);
+  const pp = d >= 0 && d <= 10 ? Math.sin((d / 10) * Math.PI) : 0;
+  const file = gesture ? `avatar/${gesture}_${mouth}_${blink}.png` : `avatar/av_${mouth}_${blink}.png`;
+  const w = gesture ? 877 : 780;
   return (
-    <div style={{width: 780, height: 780, transform: `translate(${sway}px, ${bob}px)`}}>
-      <Img src={staticFile(`avatar/av_${mouth}_${blink}.png`)} style={{width: 780, height: 780}} />
+    <div style={{width: w, height: 780, transform: `translate(${sway}px, ${bob}px) scale(${1 + 0.05 * pp}) rotate(${pp * 2}deg)`, transformOrigin: '50% 80%'}}>
+      <Img src={staticFile(file)} style={{width: w, height: 780}} />
     </div>
   );
 };
@@ -431,6 +436,7 @@ const Video = () => {
     const v = visualizeAudio({fps: FPS, frame: Math.max(0, fr), audioData, numberOfSamples: 32, optimizeFor: 'speed'});
     return v.slice(0, 10).reduce((a, b) => a + b, 0) / 10;
   };
+  const curScene = info.scenes.find((sc) => frame >= sc.start && frame < sc.start + sc.frames);
   const raw = (ampAt(frame - 1) + 2 * ampAt(frame) + ampAt(frame + 1)) / 4;
   const amp = clamp01(raw * 14);
   return (
@@ -439,7 +445,7 @@ const Video = () => {
       <Audio src={staticFile('voice.mp3')} />
       {info.scenes.map((s, i) => <Sequence key={i} from={s.start} durationInFrames={s.frames}><SceneWrap idx={i} /></Sequence>)}
       <div style={{position: 'absolute', bottom: -175, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
-        <Avatar frame={frame} amp={amp} />
+        <Avatar frame={frame} amp={amp} gesture={curScene && curScene.gesture} popAt={curScene && curScene.start + (curScene.gestureAt || 0)} />
       </div>
     </AbsoluteFill>
   );
