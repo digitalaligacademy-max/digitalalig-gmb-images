@@ -48,6 +48,7 @@ Reel 7: Dukaan ki reel pe 200 views kyun? (~38s)
 • Beat 3 (23-31s): "Reason 3: dusre ki video/watermark wali reel = reach kam. Apna original content." Text: 3. ORIGINAL
 • CTA (32-38s): "Yeh reel us dukaan wale dost ko bhejo jo bolta hai 'Instagram pe kuch nahi hota'." (Shares maangna = khud ka test)
 • Yeh reel sab se strong hai kyunki aapka apna data hai. Asli number dikhana trust banata hai.
+• AUTOMATION NOTE (Amir approved 11 Dec 2026; use his cartoon avatar instead of face): use ONLY real numbers you read yourself from his own reels (INSTAGRAM_GET_IG_MEDIA / INSIGHTS, account amir.digital.marketer). Instagram does NOT expose average watch time to us, so NEVER claim 'avg watch time 0:02'. Build the story on what is measurable, e.g. the 10 Dec Meta Ads reel (media id 18043486280648725) got 188 views, 145 viewers, 67.6% non-followers, 6 likes, 0 comments, 1 save, 1 share, 0 follows: people watch but do not share/follow. Re-read the live numbers before scripting, no invented numbers. Reasons (hook, shares, original content) are advice, not measured proof.
 Reel 8: Marketers ke liye 3 Claude skills jo 2027 mein job bachayengi (~38s)
 • Hook (0-1.5s): Face, serious: "2027 mein do tarah ke marketers honge. Ek jo AI se darega, ek jo AI se kaam karwayega." Text: KAUN SE HO AAP?
 • Skill 1 (2-12s): "Research: 2 ghante ki competitor research Claude se 10 minute mein." Screen demo.
@@ -61,6 +62,7 @@ Reel 9: Client result, asli numbers (~35s)
 • Beat 3 (25-30s): "Koi jaadu nahi, sirf basics roz."
 • CTA (31-35s): "Apni dukaan ka free 10 min audit chahiye? Comment karo AUDIT."
 • Sirf asli numbers daalna, client se likhit permission lena.
+• AUTOMATION NOTE (Amir approved 11 Dec 2026; avatar instead of face; he confirmed client permission): real data source = Google Ads via Composio (customer_id 8900722731, toolkit googleads, GOOGLEADS_SEARCH_GAQL). Last-30-days Demand Gen test campaign numbers seen on 11 Dec 2026: ~10.48 lakh impressions, 61,316 clicks, cost about Rs 29,116, and 357 'Whatsapp click' conversions = about Rs 82 per WhatsApp click (campaign now REMOVED/ended). Re-read the numbers with GAQL before scripting. Use ONLY the 'Whatsapp click' conversion as the result; NEVER use page_view / first_visit / total 'conversions' (inflated micro-events, ~70,000). Do NOT name the clinic or show patient/medical details: say 'ek surgical clinic'. Say it was a test campaign, WhatsApp clicks are enquiries started not patients, results vary. The original 'calls X -> Y' hook cannot be used (no such data): use 'Rs 29k me 357 WhatsApp clicks' style hook. No guarantees.
 Reel 10: Claude Mastery student win + next batch (~30s)
 • Hook (0-1.5s): Student ka face, pehli line student khud bole: "2 mahine pehle mujhe AI ka A nahi aata tha..." Text: STUDENT STORY
 • Beat 1 (2-15s): Student: ab kya kar raha hai (pehla client / job / apna kaam fast). Uska kaam screen pe.

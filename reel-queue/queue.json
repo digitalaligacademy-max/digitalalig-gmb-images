@@ -1,16 +1,83 @@
 {
   "note": "Amir's 10-reel plan (scripts in reel-queue/scripts.txt, same numbering). mode: auto = daily task may make it as an animated avatar reel; auto_real_data = auto only with real numbers pulled from his own Instagram insights; shoot = needs Amir's own footage/data/permission, daily task must NOT make it. status pending/done.",
-  "posting_order_for_auto_items": [7, 5, 3, 4, 8],
+  "posting_order_for_auto_items": [
+    7,
+    9,
+    5,
+    3,
+    4,
+    8
+  ],
   "items": [
-    {"id": 1, "title": "Claude vs ChatGPT, business owner ke liye kaun?", "mode": "shoot", "reason": "needs a real side-by-side test; winner must come from the actual result", "status": "pending"},
-    {"id": 2, "title": "Google Listing part 2, live fix", "mode": "shoot", "reason": "needs a real shop and real before/after", "status": "pending"},
-    {"id": 3, "title": "WhatsApp pe AI salesman, Meta Business Agent", "mode": "auto", "reason": "animated explainer; verify the feature and steps with web search first; say 'agar aapke app mein dikhe' (eligible markets only); if steps cannot be verified skip it", "status": "pending"},
-    {"id": 4, "title": "Claude se 30 din ka content calendar", "mode": "auto", "reason": "animated demo of prompt + table; do not claim a measured time you did not measure", "status": "pending"},
-    {"id": 5, "title": "Brand Ka Dimaag #1, Amul", "mode": "auto", "reason": "animated; verify every Amul fact via web search; no copyrighted Amul ad images", "status": "pending"},
-    {"id": 6, "title": "Phone photo se AI ad, FlyPrint stickers", "mode": "shoot", "reason": "needs real product photo and real before/after", "status": "pending"},
-    {"id": 7, "title": "Dukaan ki reel pe 200 views kyun?", "mode": "auto_real_data", "reason": "use ONLY real numbers from Amir's own reels via INSTAGRAM_GET_IG_MEDIA_INSIGHTS; if the data does not support the story, skip and report", "status": "pending"},
-    {"id": 8, "title": "Marketers ke liye 3 Claude skills", "mode": "auto", "reason": "animated; avoid job-loss/future predictions as facts, say 'kaam aayengi'", "status": "pending"},
-    {"id": 9, "title": "Client result, asli numbers", "mode": "shoot", "reason": "needs real client numbers and written permission", "status": "pending"},
-    {"id": 10, "title": "Claude Mastery student win + next batch", "mode": "shoot", "reason": "needs a real student and real batch date", "status": "pending"}
+    {
+      "id": 1,
+      "title": "Claude vs ChatGPT, business owner ke liye kaun?",
+      "mode": "shoot",
+      "reason": "needs a real side-by-side test; winner must come from the actual result",
+      "status": "pending"
+    },
+    {
+      "id": 2,
+      "title": "Google Listing part 2, live fix",
+      "mode": "shoot",
+      "reason": "needs a real shop and real before/after",
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "title": "WhatsApp pe AI salesman, Meta Business Agent",
+      "mode": "auto",
+      "reason": "animated explainer; verify the feature and steps with web search first; say 'agar aapke app mein dikhe' (eligible markets only); if steps cannot be verified skip it",
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "title": "Claude se 30 din ka content calendar",
+      "mode": "auto",
+      "reason": "animated demo of prompt + table; do not claim a measured time you did not measure",
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "title": "Brand Ka Dimaag #1, Amul",
+      "mode": "auto",
+      "reason": "animated; verify every Amul fact via web search; no copyrighted Amul ad images",
+      "status": "pending"
+    },
+    {
+      "id": 6,
+      "title": "Phone photo se AI ad, FlyPrint stickers",
+      "mode": "shoot",
+      "reason": "needs real product photo and real before/after",
+      "status": "pending"
+    },
+    {
+      "id": 7,
+      "title": "Dukaan ki reel pe 200 views kyun?",
+      "mode": "auto_real_data",
+      "reason": "real numbers from his own reels only; no avg watch time claim; see AUTOMATION NOTE in scripts.txt",
+      "status": "pending"
+    },
+    {
+      "id": 8,
+      "title": "Marketers ke liye 3 Claude skills",
+      "mode": "auto",
+      "reason": "animated; avoid job-loss/future predictions as facts, say 'kaam aayengi'",
+      "status": "pending"
+    },
+    {
+      "id": 9,
+      "title": "Client result, asli numbers",
+      "mode": "auto_real_data",
+      "reason": "real Google Ads data (WhatsApp click conversions only) via Composio googleads, client anonymised; see AUTOMATION NOTE in scripts.txt",
+      "status": "pending"
+    },
+    {
+      "id": 10,
+      "title": "Claude Mastery student win + next batch",
+      "mode": "shoot",
+      "reason": "needs a real student and real batch date",
+      "status": "pending"
+    }
   ]
 }
