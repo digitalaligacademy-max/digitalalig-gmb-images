@@ -1,12 +1,15 @@
 {
   "note": "Amir's 10-reel plan (scripts in reel-queue/scripts.txt, same numbering). mode: auto = daily task may make it as an animated avatar reel; auto_real_data = auto only with real numbers pulled from his own Instagram insights; shoot = needs Amir's own footage/data/permission, daily task must NOT make it. status pending/done.",
   "posting_order_for_auto_items": [
-    7,
-    9,
-    5,
-    3,
-    4,
-    8
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    3
   ],
   "items": [
     {
@@ -82,6 +85,62 @@
       "title": "Claude Mastery student win + next batch",
       "mode": "shoot",
       "reason": "needs a real student and real batch date",
+      "status": "pending"
+    },
+    {
+      "id": 11,
+      "title": "Free AI tools: 5 free AI tools jo aapka roz ka 2 ghanta bacha dengi",
+      "mode": "auto",
+      "reason": "verify each tool is really free today (free plan with limits, say 'free plan'); do not promise 2 ghanta as a fact, say 'time bachane mein madad' | Amir's topic list (24 Dec 2026), make in order. Hook starts with 'रुको!'. Verify facts by web search first; no fake numbers/stats ('90% log' etc only if label is a hook phrase Amir gave; otherwise say 'bahut log'); no guarantees (time saved, battery, income). Normal reel, no PDF.",
+      "status": "pending"
+    },
+    {
+      "id": 12,
+      "title": "WhatsApp ke 4 secret feature jo 90% log nahi jaante",
+      "mode": "auto",
+      "reason": "only real, verified WhatsApp / WhatsApp Business features; check current app before scripting | Amir's topic list (24 Dec 2026), make in order. Hook starts with 'रुको!'. Verify facts by web search first; no fake numbers/stats ('90% log' etc only if label is a hook phrase Amir gave; otherwise say 'bahut log'); no guarantees (time saved, battery, income). Normal reel, no PDF.",
+      "status": "pending"
+    },
+    {
+      "id": 13,
+      "title": "Ye 3 message aaye to turant delete karo, warna account khali",
+      "mode": "auto",
+      "reason": "scam awareness: generic well-known scam patterns only (fake KYC/OTP/link/lottery); never ask to share OTP; no real names or victims | Amir's topic list (24 Dec 2026), make in order. Hook starts with 'रुको!'. Verify facts by web search first; no fake numbers/stats ('90% log' etc only if label is a hook phrase Amir gave; otherwise say 'bahut log'); no guarantees (time saved, battery, income). Normal reel, no PDF.",
+      "status": "pending"
+    },
+    {
+      "id": 14,
+      "title": "Apni dukaan Google Maps pe free mein 2 minute mein daalo",
+      "mode": "auto",
+      "reason": "Google Business Profile steps verified via web search; say verification may take time, '2 minute' only for filling the form | Amir's topic list (24 Dec 2026), make in order. Hook starts with 'रुको!'. Verify facts by web search first; no fake numbers/stats ('90% log' etc only if label is a hook phrase Amir gave; otherwise say 'bahut log'); no guarantees (time saved, battery, income). Normal reel, no PDF.",
+      "status": "pending"
+    },
+    {
+      "id": 15,
+      "title": "Phone ki ye 3 setting abhi band karo, battery double chalegi",
+      "mode": "auto",
+      "reason": "only safe verified settings (brightness/auto-refresh/background app refresh etc); do NOT claim 'double'; say 'battery zyada chal sakti hai' | Amir's topic list (24 Dec 2026), make in order. Hook starts with 'रुको!'. Verify facts by web search first; no fake numbers/stats ('90% log' etc only if label is a hook phrase Amir gave; otherwise say 'bahut log'); no guarantees (time saved, battery, income). Normal reel, no PDF.",
+      "status": "pending"
+    },
+    {
+      "id": 16,
+      "title": "Ghar baithe kamane ke 3 tareeke jo asli hain, aur 3 jo fraud hain",
+      "mode": "auto",
+      "reason": "no income numbers or guarantees; real = freelancing/content/selling skills; fraud = pay-to-earn, task scams, MLM-style; add 'results guarantee nahi' | Amir's topic list (24 Dec 2026), make in order. Hook starts with 'रुको!'. Verify facts by web search first; no fake numbers/stats ('90% log' etc only if label is a hook phrase Amir gave; otherwise say 'bahut log'); no guarantees (time saved, battery, income). Normal reel, no PDF.",
+      "status": "pending"
+    },
+    {
+      "id": 17,
+      "title": "Chhoti dukaan wale ye galti karte hain, isliye customer nahi aate",
+      "mode": "auto",
+      "reason": "one niche (kirana/dukaan); mistakes must be general marketing basics (no Google listing, no WhatsApp reply, no photos/reviews), framed as possible reasons, not proven cause | Amir's topic list (24 Dec 2026), make in order. Hook starts with 'रुको!'. Verify facts by web search first; no fake numbers/stats ('90% log' etc only if label is a hook phrase Amir gave; otherwise say 'bahut log'); no guarantees (time saved, battery, income). Normal reel, no PDF.",
+      "status": "pending"
+    },
+    {
+      "id": 18,
+      "title": "Bina designer ke 1 minute mein professional poster banao",
+      "mode": "auto",
+      "reason": "Canva/AI poster workflow; verify the tool steps and free-plan limits; do not claim exactly 1 minute as fact, say 'jaldi' | Amir's topic list (24 Dec 2026), make in order. Hook starts with 'रुको!'. Verify facts by web search first; no fake numbers/stats ('90% log' etc only if label is a hook phrase Amir gave; otherwise say 'bahut log'); no guarantees (time saved, battery, income). Normal reel, no PDF.",
       "status": "pending"
     }
   ]
