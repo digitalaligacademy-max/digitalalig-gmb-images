@@ -1,0 +1,91 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:AB;src:url(fonts/ab.ttf)}@font-face{font-family:DM;src:url(fonts/dm.ttf);font-weight:100 1000}
+*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:DM;position:relative;color:#fff}
+div,span,svg,canvas{position:absolute}b{color:#f6bd4f;font-weight:inherit}
+#gl{left:0;top:0;width:1080px;height:1920px}
+.o{opacity:0;will-change:transform,opacity}
+#shade{left:0;top:0;width:1080px;height:720px;background:linear-gradient(#000a,#0006 45%,#0000)}
+#ruko{left:70px;top:150px;background:#e01f1f;color:#fff;font:100px/124px AB;padding:0 30px;border-radius:16px;transform-origin:0 50%;letter-spacing:2px}
+#hl{left:70px;top:300px;width:960px;font:900 92px/104px DM;letter-spacing:-2px;text-shadow:0 4px 26px #0009}
+#hl div{position:static;white-space:nowrap}
+#chips{left:70px;top:430px;width:940px}
+.chip{position:static;display:inline-flex;align-items:center;gap:14px;margin:0 16px 16px 0;background:#121010e6;border:2px solid #ffffff22;border-radius:40px;font:700 42px/76px DM;padding:0 30px 0 18px}
+.chip i{font-style:normal;width:46px;height:46px;border-radius:23px;background:#e01f1f;color:#fff;font:900 30px/46px DM;text-align:center;display:inline-block}
+#pbar{left:70px;top:250px;width:940px;height:120px;background:#0f0d0cec;border:2px solid #ffffff2a;border-radius:30px;box-shadow:0 20px 60px #0008}
+#ptxt{left:40px;top:0;font:600 50px/116px DM;white-space:nowrap;color:#f4efe9}
+#caret{top:30px;width:4px;height:58px;background:#f6bd4f}
+#send{right:18px;top:18px;width:80px;height:80px;border-radius:40px;background:#f6bd4f;color:#15110a;font:900 48px/80px DM;text-align:center}
+#strike{left:34px;top:56px;height:8px;background:#e01f1f;border-radius:4px;width:0}
+#nope{left:70px;top:400px}
+#six{left:70px;top:210px;width:960px;height:330px}
+#six .n{left:0;top:-30px;font:360px/390px AB;color:#f6bd4f;text-shadow:0 10px 40px #0008}
+#six .a{left:262px;top:40px;font:900 96px/100px DM;letter-spacing:-2px;white-space:nowrap}
+#six .s{left:268px;top:248px;font:700 46px/56px DM;color:#ffffffd0;white-space:nowrap}
+#step{left:70px;top:150px;width:960px}
+#badge{left:0;top:0;background:#f6bd4f;color:#17120a;font:800 32px/52px DM;padding:0 18px;border-radius:12px;letter-spacing:1px}
+#title{left:-4px;top:66px;font:900 98px/112px DM;letter-spacing:-3px;white-space:nowrap;text-shadow:0 4px 26px #0009}
+#sub{left:0;top:186px;font:600 44px/56px DM;color:#ffffffd8;white-space:nowrap;text-shadow:0 2px 14px #000a}
+#prog{left:0;top:268px;width:940px;height:12px}
+#prog i{position:absolute;top:0;height:12px;width:142px;border-radius:6px;background:#ffffff30;overflow:hidden}
+#prog i u{position:absolute;left:0;top:0;height:12px;background:#f6bd4f;width:0}
+#cap{left:540px;top:1500px;transform:translateX(-50%);white-space:nowrap;background:#0d0b09e0;border:2px solid #ffffff1c;border-radius:26px;font:800 54px/96px DM;padding:0 36px;box-shadow:0 14px 40px #0007}
+.call{display:flex;align-items:center;gap:12px;background:#0e0c0be8;border:2px solid #f6bd4f88;border-radius:18px;font:800 34px/62px DM;padding:0 22px 0 16px;white-space:nowrap}
+.call i{width:16px;height:16px;border-radius:8px;background:#f6bd4f;display:inline-block}
+#lines,#calls{left:0;top:0;width:1080px;height:1920px}
+#rule{left:70px;top:118px;width:940px;height:428px;background:#0e0c0bea;border:2px solid #ffffff22;border-radius:34px;box-shadow:0 24px 70px #0009}
+#rule .h{left:44px;top:40px;font:900 34px/40px DM;color:#f6bd4f;letter-spacing:4px}
+#rule .t{left:44px;top:92px;font:900 76px/88px DM;letter-spacing:-2px;white-space:nowrap}
+#rule .x{left:44px;top:206px;background:#2a1212;border:2px solid #e01f1f99;color:#ffb3b3;border-radius:30px;font:700 34px/60px DM;padding:0 22px;white-space:nowrap}
+#rule .x s{text-decoration-thickness:4px;text-decoration-color:#e01f1f}
+#flow{left:44px;top:296px;width:860px;height:96px}
+.fp{top:0;height:90px;border-radius:24px;background:#ffffff14;border:2px solid #ffffff22;font:800 40px/86px DM;text-align:center;color:#ffffff99}
+.fp.on{background:#f6bd4f;color:#17120a;border-color:#f6bd4f}
+.ar{top:18px;font:900 46px/56px DM;color:#ffffff66}
+#cta{left:0;top:0;width:1080px;height:1920px}
+#ch{left:70px;top:150px;font:900 96px/108px DM;letter-spacing:-2px;text-shadow:0 4px 26px #0009}
+#ch div{position:static;white-space:nowrap}
+#fc{left:70px;top:395px;width:940px;height:160px;background:#0f0d0cee;border:2px solid #ffffff22;border-radius:30px;box-shadow:0 20px 60px #0008}
+#av{left:26px;top:26px;width:108px;height:108px;border-radius:54px;background:linear-gradient(135deg,#ffd27a,#c98a22);color:#1b1309;font:900 44px/108px DM;text-align:center}
+#nm{left:156px;top:30px;font:800 42px/52px DM;white-space:nowrap}
+#ds{left:156px;top:88px;font:600 32px/42px DM;color:#ffffffa8;white-space:nowrap}
+#fb{right:26px;top:44px;width:200px;height:72px;border-radius:20px;background:#f6bd4f;color:#17120a;font:900 36px/72px DM;text-align:center}
+#fb.ok{background:#2c2724;color:#fff}
+#cl{left:76px;top:1376px;font:900 32px/40px DM;color:#f6bd4f;letter-spacing:4px}
+#cb{left:70px;top:1424px;width:940px;height:116px;background:#0f0d0cee;border:2px solid #ffffff2a;border-radius:30px;box-shadow:0 20px 60px #0008}
+#ct{left:36px;top:0;font:800 54px/112px DM;color:#fff;letter-spacing:3px;white-space:nowrap}
+#cph{left:36px;top:0;font:600 46px/112px DM;color:#ffffff66;white-space:nowrap}
+#cc{top:28px;width:4px;height:58px;background:#f6bd4f}
+#cs{right:18px;top:16px;width:80px;height:80px;border-radius:40px;background:#f6bd4f;color:#15110a;font:900 48px/80px DM;text-align:center}
+#dm{left:70px;top:1556px;width:940px;height:100px;background:#f7f1e8;border-radius:26px;color:#16110b;box-shadow:0 20px 60px #0009}
+#dm .p{left:20px;top:16px;width:68px;height:68px;border-radius:14px;background:#e23b2e;color:#fff;font:900 26px/68px DM;text-align:center}
+#dm .a{left:108px;top:12px;font:900 38px/44px DM;white-space:nowrap}
+#dm .b{left:108px;top:56px;font:600 28px/34px DM;color:#16110b99;white-space:nowrap}
+#dm .k{right:24px;top:24px;width:52px;height:52px;border-radius:26px;background:#22b35e;color:#fff;font:900 32px/52px DM;text-align:center}
+#cur{left:0;top:0;width:64px;height:64px}
+#wm{left:0;top:1868px;width:1080px;text-align:center;font:600 24px/30px DM;color:#ffffff55;letter-spacing:1px}
+</style><body>
+<canvas id=gl width=1080 height=1920></canvas>
+<div id=shade></div>
+<div id=ruko class=o>RUKO!</div>
+<div id=hl class=o></div>
+<div id=chips></div>
+<div id=pbar class=o><div id=ptxt></div><div id=caret></div><div id=strike></div><div id=send>↑</div></div>
+<div id=nope class=o><span class=chip><i>✕</i>Kuch nahi hoga</span></div>
+<div id=six class=o><div class=n>6</div><div class=a>PROMPT<br>WORDS</div><div class=s>ek-ek karke do</div></div>
+<div id=step class=o><div id=badge></div><div id=title></div><div id=sub></div><div id=prog></div></div>
+<svg id=lines viewBox="0 0 1080 1920"></svg>
+<div id=calls></div>
+<div id=cap class=o></div>
+<div id=rule class=o><div class=h>YAAD RAKHNA</div><div class=t>Ek-ek karke jodo</div><div class=x><s>Sab ek saath</s> &nbsp;✕</div>
+ <div id=flow><div class=fp style="left:0;width:230px">+1 shabd</div><div class=ar style="left:246px">→</div><div class=fp style="left:300px;width:280px">Photo dekho</div><div class=ar style="left:596px">→</div><div class=fp style="left:650px;width:210px">Agla</div></div></div>
+<div id=cta>
+ <div id=ch class=o><div>Chhahon prompts</div><div><b>chahiye?</b></div></div>
+ <div id=fc class=o><div id=av>AM</div><div id=nm>amir.digital.marketer</div><div id=ds>Digital marketing + AI, Hindi mein</div><div id=fb>Follow</div></div>
+ <div id=cl class=o>COMMENT KARO</div>
+ <div id=cb class=o><div id=cph>Comment likho...</div><div id=ct></div><div id=cc></div><div id=cs>↑</div></div>
+ <div id=dm class=o><div class=p>PDF</div><div class=a>6 Photo Prompts</div><div class=b>DM mein bhej diya</div><div class=k>✓</div></div>
+ <svg id=cur class=o viewBox="0 0 64 64"><path d="M8 4 L8 50 L20 39 L29 58 L37 54 L28 36 L44 36 Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg>
+</div>
+<div id=wm>@amir.digital.marketer</div>
+<script src=tl.js></script>
+<script>Promise.all([document.fonts.load('800 20px DM'),document.fonts.load('20px AB')]).then(()=>{const a=document.createElement('script');a.src='app.js';a.onload=()=>{const u=document.createElement('script');u.src='ui.js';document.body.append(u)};document.body.append(a)})</script>
