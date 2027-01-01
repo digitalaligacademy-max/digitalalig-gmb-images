@@ -4,3 +4,4 @@
 3 | 2026-12-29 | AI perfume ad photo, 6 prompt words | 3D bottle, plastic to premium | PHOTO
 4 | 2026-12-30 | AI signboard (Kesar Bakery), 6 prompt words | 3D wall sign, flat print to brass | SIGN
 5 | 2026-12-30 | AI voice cloning scam, 3 bachav (Amir's own video) | AI clone on stool | CLONE
+5 | 2027-01-01 | Brand desk calendar (DigitalAlig), 6 prompt words | 3D toy-stage calendar, plain to premium | CALENDAR
